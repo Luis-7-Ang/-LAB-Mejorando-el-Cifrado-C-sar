@@ -1,0 +1,37 @@
+def pedir_texto():
+    return input("Ingresa un mensaje a encriptar: ")
+
+def pedir_shift():
+    while True:
+        try:
+            shift = int(input("Ingresa el valor de cambio (1..25): "))
+            if 1 <= shift <= 25:
+                return shift
+            else:
+                print("Error: el valor debe estar entre 1 y 25.")
+        except ValueError:
+            print("Error: debes ingresar un número entero.")
+
+def cifrar_cesar(texto, shift):
+    cipher = ""
+
+    for char in texto:
+        if char.isalpha():
+            # Determinar ASCII base según mayúscula o minúscula
+            base = ord('A') if char.isupper() else ord('a')
+
+            # Desplazamiento circular
+            nuevo_codigo = (ord(char) - base + shift) % 26 + base
+
+            cipher += chr(nuevo_codigo)
+        else:
+            cipher += char
+
+    return cipher
+
+# --- Programa principal ---
+
+texto = pedir_texto()
+shift = pedir_shift()
+
+resultado = cifrar_cesar(texto, shift)
